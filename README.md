@@ -67,4 +67,4 @@ We say it plainly, so you know what to expect:
 
 ## License
 
-MIT. See [LICENSE](./LICENSE). Changes: [CHANGELOG.md](./CHANGELOG.md). Security reports: [SECURITY.md](./SECURITY.md).
+MIT for the code. See [LICENSE](./LICENSE). The web fonts in `docs/fonts` are not covered by MIT: they stay under the SIL Open Font License 1.1, with each font's license file next to it ([docs/fonts](./docs/fonts/README.md)). Changes: [CHANGELOG.md](./CHANGELOG.md). Security reports: [SECURITY.md](./SECURITY.md).
