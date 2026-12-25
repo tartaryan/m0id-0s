@@ -3,7 +3,7 @@
 Plain `fetch`, no dependencies, Node.js 18 or newer.
 
 ```bash
-node index.mjs                                   # connect and list tools
+node index.mjs                                   # without a key: the gate answers 401 and the script stops
 MOT_KEY="mot_lk_live_xxxxxxxx" node index.mjs    # also line_attach + line_inbox
 ```
 

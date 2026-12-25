@@ -3,7 +3,7 @@
 Standard library only (`urllib`), Python 3.8 or newer.
 
 ```bash
-python main.py                                   # connect and list tools
+python main.py                                   # without a key: the gate answers 401 and the script stops
 MOT_KEY="mot_lk_live_xxxxxxxx" python main.py    # also line_attach + line_inbox
 ```
 

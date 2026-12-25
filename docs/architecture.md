@@ -64,7 +64,7 @@ Mail and Telegram that arrive on the line are `trust: ext`. The cable may quote 
 | `examples/` | Node, Python, and curl against the live gate. No SDK |
 | `docs/` | quickstart, tools, auth, limits, words, architecture, FAQ |
 
-`doctor` checks that the endpoint answers, reports the tool count it sees, and checks the shape of `MOT_KEY`. It does not send the key.
+`doctor` checks that the endpoint answers and checks the shape of `MOT_KEY`. It does not send the key.
 
 Hosts the installer writes, when it finds them: Claude Code, Claude Desktop, Cursor, VS Code. Claude Desktop cannot speak Streamable HTTP by itself, so the installer points it at `mot3r mcp`. The others get the URL and a reference to `MOT_KEY`, not the key pasted into the file. Claude Desktop's config is the exception: its `env` block is where that host reads the key, and the installer says so when it writes it.
 

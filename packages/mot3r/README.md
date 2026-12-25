@@ -24,7 +24,7 @@ Commands (`npx mot3r@0.3.4 <command>`, or `node mot3r.mjs <command>` from a clon
 mot3r install [--host claude-code,claude-desktop,cursor,vscode] [--url URL] [--dry-run]
 mot3r print <client>     # one client's config, nothing written
 mot3r mcp                # stdio <-> https://mcp.mot3r.com/mcp
-mot3r doctor             # endpoint, tool count, key format (the key is never printed)
+mot3r doctor             # endpoint and key format (the key is never printed); without a key the tool count shows 0
 mot3r hosts              # supported clients
 ```
 

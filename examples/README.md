@@ -8,7 +8,7 @@ Three clients for the live gate. No SDK. Each file runs as it is.
 | Live gate, measured 2026-12-25 | **157** tools on `GET /v1/tools` |
 | Client these examples declare | **0.3.4** (`clientInfo.version` in the scripts) |
 
-Without `MOT_KEY` the script connects, calls `initialize` and `tools/list`, and stops. On 2026-11-23 the gate answered `initialize` without a key with 401, so set `MOT_KEY` first. With a line key (`mot_lk_live_…`) it calls `line_attach` (`model`, `runs_on`) and `line_inbox` with `pending: true`. With a test key (`mot_tk_test_…`) it calls `comms_capabilities` instead. A test key does not reach the line tools (`403`).
+Set `MOT_KEY` first. Without a key the gate refuses `initialize` with `401 missing_credential` and the Node and Python scripts stop with that error. To see the tool list without a key, run `curl -sS https://api.mot3r.com/v1/tools`. With a line key (`mot_lk_live_…`) it calls `line_attach` (`model`, `runs_on`) and `line_inbox` with `pending: true`. With a test key (`mot_tk_test_…`) it calls `comms_capabilities` instead. A test key does not reach the line tools (`403`).
 
 A `tools/call` made with a line key draws on the balance behind that key. A test key does not. Prices: `GET https://api.mot3r.com/v1/pricing` (no key).
 

@@ -12,7 +12,6 @@ The `mo.core/v1` contract: one list of tool names for the whole frame, one name 
 
 ```bash
 pnpm test                 # from the repository root: includes this package
-pnpm check:mo-core        # compares the catalog with sources named in a local config (read-only; --help)
 ```
 
 

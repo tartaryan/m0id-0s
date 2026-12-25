@@ -38,10 +38,10 @@ npx mot3r@0.3.4 install
 Check:
 
 ```bash
-node ~/.mot/mot3r.mjs doctor
+npx mot3r@0.3.4 doctor
 ```
 
-`doctor` checks endpoint, tool count, and key *shape* — it never sends the key.
+`doctor` checks the endpoint and the key *shape*. It never sends the key. Without a key, mot3r 0.3.4 cannot read the tool count (the gate asks for a key first) and prints `0 tools`: count them with `curl -sS https://api.mot3r.com/v1/tools` instead. `npx use-moid doctor` checks the m0id addresses and says plainly when the key is missing.
 
 ## 3. Attach
 
