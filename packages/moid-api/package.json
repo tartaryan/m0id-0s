@@ -1,0 +1,23 @@
+{
+  "name": "moid-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One contract for the mot hub's key-API answers (/v1/lines, /v1/keys, /v1/balance, /v1/usage, /v1/pricing): parsers + types shared by the use-moid CLI and @mo/frame. Shapes are read from the hub's own SQL (m0s.lines_list, m0s.keys_list) and the billing routes. Not published.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./contract.mjs",
+    "./types": "./types.d.ts"
+  },
+  "files": [
+    "contract.mjs",
+    "types.d.ts",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

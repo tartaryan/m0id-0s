@@ -1,0 +1,854 @@
+{
+  "contract": "mo.core/v1",
+  "brand": "mot3r",
+  "name": "mot3r",
+  "as_of": "2026-11-30",
+  "about": "mot3r serves the core on its hosted gate. This mapping holds the 119 names GET https://api.mot3r.com/v1/tools (no key) listed on 2026-11-30; the gate lists more today. The live list wins over this file.",
+  "surfaces": [
+    {
+      "id": "mot",
+      "label": "mot3r hosted gate (mcp.mot3r.com/mcp; the same names on GET https://api.mot3r.com/v1/tools)"
+    }
+  ],
+  "serves": [
+    {
+      "tool": "cable_commands",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mot_attach",
+      "aliases": [
+        {
+          "name": "line_attach",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "mot_handover",
+      "aliases": [
+        {
+          "name": "line_handover",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "mot_inbox",
+      "aliases": [
+        {
+          "name": "line_inbox",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "mot_release",
+      "aliases": [
+        {
+          "name": "line_release",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "mot_skip",
+      "aliases": [
+        {
+          "name": "line_skip",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "mot_wiring_list",
+      "aliases": [
+        {
+          "name": "line_wiring_list",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "cable_report_limits",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "master_check",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mixer_state",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "rider_list",
+      "aliases": [
+        {
+          "name": "line_rider_list",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "rider_put",
+      "aliases": [
+        {
+          "name": "line_rider_put",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "rider_retire",
+      "aliases": [
+        {
+          "name": "line_rider_retire",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "threat_catalog",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "threat_classify",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "connector_get",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "connector_list",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mo_capabilities",
+      "aliases": [
+        {
+          "name": "comms_capabilities",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "ops_list",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "shell_get",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "shell_set",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "device_list",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "identity_resolve",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mDM_call_answer",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mDM_call_end",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mDM_call_start",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mDM_delete",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mDM_edit",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mDM_list",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mDM_list_contacts",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mDM_list_my_agents",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mDM_publish_keys",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mDM_respond_request",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mDM_send",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mDM_send_as_agent",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mDM_send_file",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mDM_send_unencrypted",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mDM_send_voice",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mDM_voice_note",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_approve_request",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_ban",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_create",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_delete",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_discover",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_get",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_guest_link",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_invite",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_join",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_kick",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_leave",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_list",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_list_messages",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_members",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_my_invites",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_post_message",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_redeem_invite",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_reject_request",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_report",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_request_access",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_send_file",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_send_voice",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_set_ptt",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_set_role",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_transfer_ownership",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_unban",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_update",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mTALK_open",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mTALK_press",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mTALK_release",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mTALK_state",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "reply_lane_attach",
+      "aliases": [
+        {
+          "name": "comms_session_attach",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "human_action_create",
+      "aliases": [
+        {
+          "name": "comms_action_create",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "human_action_frame_get",
+      "aliases": [
+        {
+          "name": "comms_action_frame_get",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "mAYL_agentbox_extend",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mAYL_agentbox_list",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mAYL_agentbox_provision",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mAYL_agentbox_release",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mAYL_audit_export",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mAYL_consent",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mAYL_delete",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mAYL_events",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mAYL_list",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mAYL_metrics",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mAYL_notify",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mAYL_revoke",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mAYL_send",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mAYL_send_as_agent",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mAYL_stats",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mAYL_view",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_history_edge",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_mint_channel_token",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mIRC_send_edge",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mot_edit",
+      "aliases": [
+        {
+          "name": "line_edit",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "mot_react",
+      "aliases": [
+        {
+          "name": "line_react",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "mot_send",
+      "aliases": [
+        {
+          "name": "line_send",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "mURL_create",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mURL_delete",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mURL_list_channels",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mURL_post",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mURL_presence",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mURL_read_channel",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mURL_update",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "sms_send",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mot_setup_get",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mot_setup_set",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "embed_create",
+      "aliases": [
+        {
+          "name": "comms_embed_create",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "ledger_get",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "ledger_list",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "vault_get",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "vault_list",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "wallet_state",
+      "as_is": [
+        "mot"
+      ]
+    },
+    {
+      "tool": "mom_delete",
+      "aliases": [
+        {
+          "name": "mRAG_delete",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "mom_graph_neighbors",
+      "aliases": [
+        {
+          "name": "mRAG_graph_neighbors",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "mom_graph_overview",
+      "aliases": [
+        {
+          "name": "mRAG_graph_overview",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "mom_graph_refresh",
+      "aliases": [
+        {
+          "name": "mRAG_graph_refresh",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "mom_graph_timeline",
+      "aliases": [
+        {
+          "name": "mRAG_graph_timeline",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "mom_ingest",
+      "aliases": [
+        {
+          "name": "mRAG_ingest",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "mom_list_sources",
+      "aliases": [
+        {
+          "name": "mRAG_list_sources",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    },
+    {
+      "tool": "mom_search",
+      "aliases": [
+        {
+          "name": "mRAG_search",
+          "surfaces": [
+            "mot"
+          ]
+        }
+      ]
+    }
+  ]
+}

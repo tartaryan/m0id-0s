@@ -1,0 +1,21 @@
+{
+  "name": "m0id-0s",
+  "version": "1.0.0",
+  "private": true,
+  "description": "m0id OS: one ID for you and your agents. CLI, SDKs, tool catalog and examples (MIT).",
+  "homepage": "https://m0id.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tartaryan/m0id-0s.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "test": "pnpm -r --if-present run test",
+    "check:examples": "node --check examples/node/index.mjs && python -m py_compile examples/python/main.py && sh -n examples/curl/call.sh"
+  }
+}

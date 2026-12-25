@@ -1,0 +1,26 @@
+{
+  "name": "mo-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "mo.core/v1: one brand-neutral list of tool names for the whole frame, plus one brand file per product with the names it serves and the aliases that keep old names working. Data and checks only. Not published.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./validate.mjs",
+    "./drift": "./drift.mjs",
+    "./catalog.json": "./catalog.json",
+    "./brands/*": "./brands/*"
+  },
+  "files": [
+    "catalog.json",
+    "brands",
+    "validate.mjs",
+    "drift.mjs"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

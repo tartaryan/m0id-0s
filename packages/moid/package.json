@@ -1,0 +1,46 @@
+{
+  "name": "use-moid",
+  "version": "0.2.3",
+  "description": "m0id — one ID, mail and memory for humans and agents. Standard 12.12.2026: OIDC (Sign in with m0id) + MCP.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://m0id.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tartaryan/m0id-0s.git",
+    "directory": "packages/moid"
+  },
+  "bin": {
+    "moid": "./bin/moid.mjs",
+    "m0id": "./bin/moid.mjs"
+  },
+  "exports": {
+    ".": "./moid.mjs"
+  },
+  "files": [
+    "moid.mjs",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "m0id",
+    "oidc",
+    "mcp",
+    "identity",
+    "agent",
+    "sign-in-with-m0id"
+  ],
+  "m0id": {
+    "standard": "v0.1",
+    "since": "2026-12-12",
+    "oidc_issuer": "https://api.m0id.com",
+    "mcp": "https://mcp.m0id.com/mcp"
+  }
+}

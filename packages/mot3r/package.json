@@ -1,0 +1,42 @@
+{
+  "name": "mot3r",
+  "version": "0.3.4",
+  "description": "Installer and stdio bridge for mo-os. Wires mcp.mot3r.com into Claude Code, Claude Desktop, Cursor and VS Code. No dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://mot3r.com/mo-os/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tartaryan/m0id-0s.git",
+    "directory": "packages/mot3r"
+  },
+  "bin": {
+    "mot3r": "./bin/mot3r.mjs"
+  },
+  "exports": {
+    ".": "./mot3r.mjs"
+  },
+  "files": [
+    "mot3r.mjs",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "mo-os",
+    "mot",
+    "mcp",
+    "model-context-protocol",
+    "claude-code",
+    "claude-desktop",
+    "cursor",
+    "vscode",
+    "agents"
+  ]
+}

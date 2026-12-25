@@ -1,0 +1,21 @@
+{
+  "name": "moid-oidc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sign in with m0id — an OIDC client SDK for partners: discovery, authorization with PKCE (S256), code exchange, userinfo, id_token verification against the hub's JWKS, refresh. Zero dependencies, Node.js >= 18. Not published yet.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./sdk.mjs"
+  },
+  "files": [
+    "sdk.mjs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

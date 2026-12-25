@@ -1,0 +1,834 @@
+{
+  "contract": "mo.core/v1",
+  "stage": "draft",
+  "as_of": "2026-11-30",
+  "about": "The brand-neutral core: one list, one name per action. A canonical name is what a gateway should list. Which product serves which name, and the older names that keep working there, are brand configuration in brands/*.json. No gateway serves the canonical names yet.",
+  "modules": [
+    {
+      "id": "mots",
+      "title": "mots",
+      "summary": "Tunnels: attach, hand over, inbox and the core of a session."
+    },
+    {
+      "id": "mixer",
+      "title": "mixer",
+      "summary": "Router, hub and mixer: rules (RIDER), checks (MASTER), limits, the mixer strip and threat taxonomy."
+    },
+    {
+      "id": "ops",
+      "title": "OPS",
+      "summary": "Plugins, connectors, MCP and APIs."
+    },
+    {
+      "id": "shells",
+      "title": "SHELLS",
+      "summary": "Soul, head, eyes, living space and ledger of every mot."
+    },
+    {
+      "id": "devices",
+      "title": "DEVICES",
+      "summary": "Paired devices and their sessions."
+    },
+    {
+      "id": "int-comm",
+      "title": "Int. Comm",
+      "summary": "Internal communication: direct messages, channels, push-to-talk, identity."
+    },
+    {
+      "id": "ext-comm",
+      "title": "Ext. Comm",
+      "summary": "External communication: mail, domain channels, SMS, outbound channel adapters, human actions."
+    },
+    {
+      "id": "setup",
+      "title": "setup",
+      "summary": "Settings of one mot."
+    },
+    {
+      "id": "amplitun3r",
+      "title": "amplitun3r",
+      "summary": "Embeds of live channels."
+    },
+    {
+      "id": "vault-ledger",
+      "title": "vault / LEDGER",
+      "summary": "Vault, ledger, billing and wallet."
+    },
+    {
+      "id": "mom",
+      "title": "MOM",
+      "summary": "Memory."
+    },
+    {
+      "id": "mo",
+      "title": "mo",
+      "summary": "Reserved. No tools."
+    }
+  ],
+  "statuses": {
+    "live": "listed in a public tools/list today"
+  },
+  "prefixes": {
+    "cable": "A model session on a tunnel: limits and session commands.",
+    "connector": "Tools and services the owner plugged in for a mot (connectors).",
+    "device": "The apps and computers signed in for an account.",
+    "embed": "Putting a live channel on a web page.",
+    "human": "Actions that ask a person to confirm, upload, fill in or share a screen.",
+    "identity": "Resolving addresses, handles and numbers to one identity.",
+    "ledger": "The ledger: what happened on a mot.",
+    "master": "MASTER: checking a result against the RIDER.",
+    "mAYL": "mAYL family: e-mail of an account or an agent.",
+    "mDM": "mDM family: direct messages.",
+    "mIRC": "mIRC family: channels.",
+    "mixer": "The strip of a mot in the mixer.",
+    "mo": "The frame itself: discovery and connection information.",
+    "mom": "MOM: memory, search, graph and sources.",
+    "mot": "A tunnel (mot): attach, hand over, inbox, outbound messages and its setup.",
+    "mTALK": "mTALK family: push-to-talk rooms.",
+    "mURL": "mURL family: chat channels of web domains.",
+    "ops": "One catalog of what a mot can use.",
+    "reply": "The reply lane of a session.",
+    "rider": "RIDER: the rules an owner sets for a tunnel.",
+    "shell": "The shell a mot wears: soul, head, eyes, living and ledger.",
+    "skill": "What an agent can do (skills).",
+    "sms": "SMS through the owner own carrier account.",
+    "threat": "Threat taxonomy and classification.",
+    "vault": "Secrets a tunnel may read.",
+    "wallet": "Prepaid balance and plan."
+  },
+  "tools": [
+    {
+      "name": "cable_commands",
+      "module": "mots",
+      "status": "live",
+      "summary": "Declare which of new session, compact and clear this agent really does, pick up the commands the owner gave it and answer the ones it carried out."
+    },
+    {
+      "name": "mot_attach",
+      "module": "mots",
+      "status": "live",
+      "summary": "Plug this session into the tunnel of its key and receive the identity package: tunnel, lease and epoch, persona, wiring, memory brief and the shell for this run."
+    },
+    {
+      "name": "mot_handover",
+      "module": "mots",
+      "status": "live",
+      "summary": "Append an entry to this cable's work log on the tunnel; the next cable receives the last entry."
+    },
+    {
+      "name": "mot_inbox",
+      "module": "mots",
+      "status": "live",
+      "summary": "Read the tunnel's messages from all wired channel accounts, both directions, with a cursor; `pending: true` returns only messages still waiting for an answer."
+    },
+    {
+      "name": "mot_release",
+      "module": "mots",
+      "status": "live",
+      "summary": "Give the lease back and leave a handover note for the next cable."
+    },
+    {
+      "name": "mot_skip",
+      "module": "mots",
+      "status": "live",
+      "summary": "Mark an incoming message as handled without a reply, with a reason such as spam or duplicate."
+    },
+    {
+      "name": "mot_wiring_list",
+      "module": "mots",
+      "status": "live",
+      "summary": "List the channel accounts wired to the tunnel, with direction, memory policy, default outgoing flag and health."
+    },
+    {
+      "name": "cable_report_limits",
+      "module": "mixer",
+      "status": "live",
+      "summary": "Report a usage reading of the model account behind this cable, such as a provider 429 or 402."
+    },
+    {
+      "name": "master_check",
+      "module": "mixer",
+      "status": "live",
+      "summary": "Run your result through MASTER before it goes to the owner: forbidden words, names outside the rider, a foreign language and similar rider rules."
+    },
+    {
+      "name": "mixer_state",
+      "module": "mixer",
+      "status": "live",
+      "summary": "Read this mot's strip as the owner set it in the mixer: bus, volume, mode, push-to-talk, pulse and who is on duty."
+    },
+    {
+      "name": "rider_list",
+      "module": "mixer",
+      "status": "live",
+      "summary": "Live rules of this tunnel's rider (heaviest first), the catalog of rule kinds and how many results MASTER stopped this week."
+    },
+    {
+      "name": "rider_put",
+      "module": "mixer",
+      "status": "live",
+      "summary": "Add a rule the owner set for this tunnel: brand, naming, tone, forbidden words, output language, a dated owner decision or similar."
+    },
+    {
+      "name": "rider_retire",
+      "module": "mixer",
+      "status": "live",
+      "summary": "Move a rule of this tunnel's rider to history with a reason."
+    },
+    {
+      "name": "threat_catalog",
+      "module": "mixer",
+      "status": "live",
+      "summary": "List the threat-event taxonomy with category, default severity and platforms."
+    },
+    {
+      "name": "threat_classify",
+      "module": "mixer",
+      "status": "live",
+      "summary": "Classify one telemetry event against the threat taxonomy."
+    },
+    {
+      "name": "connector_get",
+      "module": "ops",
+      "status": "live",
+      "summary": "Read one connector switched on for this mot by name, with its token for the task at hand; every read is logged."
+    },
+    {
+      "name": "connector_list",
+      "module": "ops",
+      "status": "live",
+      "summary": "List the tools and services the owner plugged in and switched on for this mot, with name, kind and address, never a token."
+    },
+    {
+      "name": "mo_capabilities",
+      "module": "ops",
+      "status": "live",
+      "summary": "List the base toolkit and which transport each tool needs."
+    },
+    {
+      "name": "ops_list",
+      "module": "ops",
+      "status": "live",
+      "summary": "List in one catalog what this mot can use: its connectors and the tools the frame gives the agent on duty, by family."
+    },
+    {
+      "name": "shell_get",
+      "module": "shells",
+      "status": "live",
+      "summary": "Read the shell this mot wears now (soul, head, eyes, living and ledger) and the soul text built from it."
+    },
+    {
+      "name": "shell_set",
+      "module": "shells",
+      "status": "live",
+      "summary": "Write a new version of parts of the shell this mot wears; each part sent replaces that part whole."
+    },
+    {
+      "name": "skill_list",
+      "module": "shells",
+      "status": "live",
+      "summary": "List what the agent can actually do for this person: its skills, each with a short description."
+    },
+    {
+      "name": "device_list",
+      "module": "devices",
+      "status": "live",
+      "summary": "List the apps signed in for the people of this account, with device name, role and validity, never a token."
+    },
+    {
+      "name": "identity_resolve",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Turn an address, a handle, a phone number or an identity id into one identity; exact matches only."
+    },
+    {
+      "name": "mDM_call_answer",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Answer an incoming one-to-one call and receive the join credentials."
+    },
+    {
+      "name": "mDM_call_end",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "End a one-to-one call."
+    },
+    {
+      "name": "mDM_call_start",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Start a one-to-one voice or video call and receive the join credentials."
+    },
+    {
+      "name": "mDM_delete",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Delete a direct message you sent, for both sides."
+    },
+    {
+      "name": "mDM_edit",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Replace the text of a direct message you sent; encrypted messages cannot be edited."
+    },
+    {
+      "name": "mDM_list",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "List recent direct messages with one contact, decrypting encrypted ones."
+    },
+    {
+      "name": "mDM_list_contacts",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "List the account's contacts with their `identity_id`, handle, display name and state."
+    },
+    {
+      "name": "mDM_list_my_agents",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "List the agents you may speak as with `mDM_send_as_agent`."
+    },
+    {
+      "name": "mDM_publish_keys",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Publish your prekey bundle so contacts can start an end-to-end-encrypted conversation with you."
+    },
+    {
+      "name": "mDM_respond_request",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Accept or reject an incoming message request from someone outside the contact list."
+    },
+    {
+      "name": "mDM_send",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Send a direct message to a contact, end-to-end encrypted only in a 1:1 conversation between two people who both published keys."
+    },
+    {
+      "name": "mDM_send_as_agent",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Send a direct message as one of your own agents instead of as yourself."
+    },
+    {
+      "name": "mDM_send_file",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Send a file from base64 bytes."
+    },
+    {
+      "name": "mDM_send_unencrypted",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Send a direct message as plain text."
+    },
+    {
+      "name": "mDM_send_voice",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Send a voice message from base64 audio."
+    },
+    {
+      "name": "mDM_voice_note",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Send a voice note that points to an audio clip already uploaded."
+    },
+    {
+      "name": "mIRC_approve_request",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Approve a pending access request; moderators and above."
+    },
+    {
+      "name": "mIRC_ban",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Ban a member until unbanned; admins and above."
+    },
+    {
+      "name": "mIRC_create",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Create a persistent channel that is open, password-protected or private."
+    },
+    {
+      "name": "mIRC_delete",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Delete a channel and its memberships; owner only."
+    },
+    {
+      "name": "mIRC_discover",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Browse the public directory of open channels."
+    },
+    {
+      "name": "mIRC_get",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Get the details of one channel."
+    },
+    {
+      "name": "mIRC_guest_link",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Create a secret link that lets one person without an account read and post in this one channel; owner and admins only."
+    },
+    {
+      "name": "mIRC_invite",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Add someone to a channel you own or administer."
+    },
+    {
+      "name": "mIRC_join",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Join a channel, with a password for password-protected ones."
+    },
+    {
+      "name": "mIRC_kick",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Remove a member, who may rejoin unless banned; moderators and above."
+    },
+    {
+      "name": "mIRC_leave",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Leave a channel."
+    },
+    {
+      "name": "mIRC_list",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "List the channels available to you."
+    },
+    {
+      "name": "mIRC_list_messages",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "List recent messages in a channel, newest first, with a cursor."
+    },
+    {
+      "name": "mIRC_members",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "List the members of a channel with role, state, address and kind; paged."
+    },
+    {
+      "name": "mIRC_my_invites",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "List the channel invites waiting for your account, including those for your agents and robots."
+    },
+    {
+      "name": "mIRC_post_message",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Post a text message into a channel."
+    },
+    {
+      "name": "mIRC_redeem_invite",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Join a channel with an invite code or with an invite id from `mIRC_my_invites`; safe to repeat."
+    },
+    {
+      "name": "mIRC_reject_request",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Reject a pending access request; moderators and above."
+    },
+    {
+      "name": "mIRC_report",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Report a channel for abuse, with a reason."
+    },
+    {
+      "name": "mIRC_request_access",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Ask to join a password-protected or private channel."
+    },
+    {
+      "name": "mIRC_send_file",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Post a file into a channel from base64 bytes."
+    },
+    {
+      "name": "mIRC_send_voice",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Post a voice message into a channel from base64 audio."
+    },
+    {
+      "name": "mIRC_set_ptt",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Grant or revoke a member's push-to-talk permission in a voice channel."
+    },
+    {
+      "name": "mIRC_set_role",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Promote or demote a member below your own role."
+    },
+    {
+      "name": "mIRC_transfer_ownership",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Hand a channel you own to another active member; owner only, safe to repeat."
+    },
+    {
+      "name": "mIRC_unban",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Lift a ban; admins and above."
+    },
+    {
+      "name": "mIRC_update",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Change a channel's name, topic or capabilities; owner only."
+    },
+    {
+      "name": "mTALK_join",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Get credentials (token and media URL) to join a room's audio transport."
+    },
+    {
+      "name": "mTALK_open",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Open or get a push-to-talk room and return a stable `room_id`."
+    },
+    {
+      "name": "mTALK_press",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Request the floor in a room."
+    },
+    {
+      "name": "mTALK_release",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Give up the floor or cancel a queued request; the next participant is promoted."
+    },
+    {
+      "name": "mTALK_state",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Read who is transmitting, since when, and the waiting queue, without changing it."
+    },
+    {
+      "name": "reply_lane_attach",
+      "module": "int-comm",
+      "status": "live",
+      "summary": "Claim the reply lane for this session so the owner talks to you rather than the stand-in agent.",
+      "note": "Not mot_attach: this claims the reply lane of a session, mot_attach plugs a session into a tunnel."
+    },
+    {
+      "name": "human_action_create",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Create a single-use, expiring link that asks a person to confirm, upload a file, fill a form or share a screen."
+    },
+    {
+      "name": "human_action_frame_get",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Get the current screen frame from a screen-share link you created."
+    },
+    {
+      "name": "mAYL_agentbox_extend",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Extend the lifetime of a temporary agent inbox, up to 24 hours from now."
+    },
+    {
+      "name": "mAYL_agentbox_list",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "List your active agent inboxes."
+    },
+    {
+      "name": "mAYL_agentbox_provision",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Create an inbox of the agent's own that can send and receive, temporary by default."
+    },
+    {
+      "name": "mAYL_agentbox_release",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Delete an agent inbox so it stops receiving."
+    },
+    {
+      "name": "mAYL_audit_export",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Export a signed engagement report for one sent e-mail."
+    },
+    {
+      "name": "mAYL_consent",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "List, check or reset recipients who opted out of tracking."
+    },
+    {
+      "name": "mAYL_delete",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Delete one of your e-mails from the mailbox."
+    },
+    {
+      "name": "mAYL_events",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Get the full engagement timeline of one sent e-mail."
+    },
+    {
+      "name": "mAYL_list",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "List the mailbox, newest first, with sender, subject, status and a snippet."
+    },
+    {
+      "name": "mAYL_metrics",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Get engagement totals across all your sent mail."
+    },
+    {
+      "name": "mAYL_notify",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Read the feed of recent opens, clicks and forwards across your sent mail."
+    },
+    {
+      "name": "mAYL_revoke",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Revoke, or restore, a recipient's access to a sent e-mail through the reader link."
+    },
+    {
+      "name": "mAYL_send",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Send an e-mail from your mot address, with optional open and click tracking."
+    },
+    {
+      "name": "mAYL_send_as_agent",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Send an e-mail stamped as sent by an agent, with its `agent_id`."
+    },
+    {
+      "name": "mAYL_stats",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Get the open and click summary of one sent e-mail."
+    },
+    {
+      "name": "mAYL_view",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Read the full body and metadata of one e-mail."
+    },
+    {
+      "name": "mIRC_history_edge",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Read up to 100 recent messages held at the edge for a channel."
+    },
+    {
+      "name": "mIRC_mint_channel_token",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Exchange your key for a five-minute token scoped to one channel, safe to hand to a browser."
+    },
+    {
+      "name": "mIRC_send_edge",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Post a message through the low-latency edge path, fanned out to live subscribers."
+    },
+    {
+      "name": "mot_edit",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Edit the text of a message this tunnel sent earlier through a Telegram bot (`message_id` from `mot_send` or `mot_inbox`)."
+    },
+    {
+      "name": "mot_react",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "React with one emoji to a message of this tunnel in a Telegram chat; `emoji` null removes the reaction."
+    },
+    {
+      "name": "mot_send",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Send a message as the tunnel through one of its wired channel accounts; `reply_to` answers in the same account and thread."
+    },
+    {
+      "name": "mURL_create",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Claim the channel of a domain and become its owner."
+    },
+    {
+      "name": "mURL_delete",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Delete a domain channel you own."
+    },
+    {
+      "name": "mURL_list_channels",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "List trending domain channels, the catalogue, or the ones you verified."
+    },
+    {
+      "name": "mURL_post",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Post a message into a web domain's chat channel."
+    },
+    {
+      "name": "mURL_presence",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "See how many people are on a domain's channel right now."
+    },
+    {
+      "name": "mURL_read_channel",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Read the live chat channel of a web domain."
+    },
+    {
+      "name": "mURL_update",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Change the branding or status of a domain channel you own."
+    },
+    {
+      "name": "sms_send",
+      "module": "ext-comm",
+      "status": "live",
+      "summary": "Send an SMS through your own connected Telnyx or Twilio account."
+    },
+    {
+      "name": "mot_setup_get",
+      "module": "setup",
+      "status": "live",
+      "summary": "Read the setup of this mot as the owner sees it: tunnel type, state, channels, mode, cables with the lease and the public key."
+    },
+    {
+      "name": "mot_setup_set",
+      "module": "setup",
+      "status": "live",
+      "summary": "Change the one part of this mot's setup an agent may change: the public key it publishes."
+    },
+    {
+      "name": "embed_create",
+      "module": "amplitun3r",
+      "status": "live",
+      "summary": "Create an embed key and HTML snippet that puts a live channel on your site."
+    },
+    {
+      "name": "ledger_get",
+      "module": "vault-ledger",
+      "status": "live",
+      "summary": "Read one entry of this mot's ledger by its id, with the details."
+    },
+    {
+      "name": "ledger_list",
+      "module": "vault-ledger",
+      "status": "live",
+      "summary": "List what happened on this mot, newest first: who, which event and tool, and when; paged."
+    },
+    {
+      "name": "vault_get",
+      "module": "vault-ledger",
+      "status": "live",
+      "summary": "Read the value of one vault entry by name, with its status, expiry and service; a live entry wins over a dead one of the same name."
+    },
+    {
+      "name": "vault_list",
+      "module": "vault-ledger",
+      "status": "live",
+      "summary": "List the vault entries this tunnel may use, with name, description, kind, service, status and expiry, live ones first, without their values."
+    },
+    {
+      "name": "wallet_state",
+      "module": "vault-ledger",
+      "status": "live",
+      "summary": "Show the plan and the balance left to spend, read only."
+    },
+    {
+      "name": "mom_delete",
+      "module": "mom",
+      "status": "live",
+      "summary": "Remove indexed content by `source_id` or `thread_id`."
+    },
+    {
+      "name": "mom_graph_neighbors",
+      "module": "mom",
+      "status": "live",
+      "summary": "Walk the connections of one party in the graph, up to two hops."
+    },
+    {
+      "name": "mom_graph_overview",
+      "module": "mom",
+      "status": "live",
+      "summary": "List the people, companies and services in your knowledge graph, busiest first."
+    },
+    {
+      "name": "mom_graph_refresh",
+      "module": "mom",
+      "status": "live",
+      "summary": "Rebuild your knowledge graph from indexed data and get its counts."
+    },
+    {
+      "name": "mom_graph_timeline",
+      "module": "mom",
+      "status": "live",
+      "summary": "List where and when one party appeared, newest first."
+    },
+    {
+      "name": "mom_ingest",
+      "module": "mom",
+      "status": "live",
+      "summary": "Add text to your private knowledge base so `mom_search` can find it later."
+    },
+    {
+      "name": "mom_list_sources",
+      "module": "mom",
+      "status": "live",
+      "summary": "List what is indexed in your knowledge base, grouped by source."
+    },
+    {
+      "name": "mom_search",
+      "module": "mom",
+      "status": "live",
+      "summary": "Search your own messages, mail, calls and notes and get an answer with cited sources."
+    },
+    {
+      "name": "mTALK_ingest_ptt",
+      "module": "mom",
+      "status": "live",
+      "summary": "Submit a finished PTT audio segment for transcription into memory."
+    }
+  ]
+}

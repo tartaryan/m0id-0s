@@ -1,0 +1,38 @@
+{
+  "contract": "mo.core/v1",
+  "brand": "3t3r",
+  "name": "3T3R",
+  "as_of": "2026-11-23",
+  "about": "3T3R serves part of the core on its public MCP and adds two tools of its own. The mapping is the 2026-11-23 catalog of that MCP; its tools/list needs a key.",
+  "surfaces": [
+    {
+      "id": "3t3r",
+      "label": "3T3R public MCP (3t3r.com/mcp)"
+    }
+  ],
+  "prefixes": {
+    "orb": "The ORB sphere: a person circle and its view.",
+    "waves": "Radio and TV stations (WAVES)."
+  },
+  "tools": [
+    {
+      "name": "orb_people",
+      "module": "amplitun3r",
+      "status": "live",
+      "summary": "List the person's own circle on the sphere: who they keep close and who can already talk to them."
+    },
+    {
+      "name": "waves_search",
+      "module": "amplitun3r",
+      "status": "live",
+      "summary": "Search radio stations and TV channels worldwide by name, genre or country."
+    }
+  ],
+  "serves": [
+    { "tool": "skill_list", "aliases": [{ "name": "skills_list", "surfaces": ["3t3r"] }] },
+    { "tool": "wallet_state", "aliases": [{ "name": "energy_state", "surfaces": ["3t3r"] }] },
+    { "tool": "mom_search", "aliases": [{ "name": "memory_search", "surfaces": ["3t3r"], "note": "A different store today (the agent's memory of a person); to be merged into one search by scope." }] },
+    { "tool": "orb_people", "aliases": [{ "name": "orb_my_people", "surfaces": ["3t3r"] }] },
+    { "tool": "waves_search", "as_is": ["3t3r"] }
+  ]
+}
